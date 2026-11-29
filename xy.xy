@@ -1,0 +1,421 @@
+0   4                                   40                                    80
+|   |   '   '   '   '   '   '   '   '   |   '   '   '   '   '   '   '   '   '  |
+xy                                                              research-preview
+
+    XY is a plaintext format and cli for spatial documents.
+
+index
+
+    ./xy.xy                             The canonical specification.
+    ./xy.xy:space                       Spatial grids, cuts, and formatting.
+    ./xy.xy:hypertext                   Path addressing, queries, and editing.
+    ./xy.xy:expand                      Single-step splicing and transclusion.
+    ./xy.xy:canon                       Self-hosting repository control map.
+
+cli
+
+    Each command performs one projection with zero mode flags or overloads. Pipe
+    commands together to expand, snap, slice, and query documents in stages.
+
+    xy cut ./file 1/2                   Slice pure integer band, row, or column
+                                        coordinates in cut space.
+
+    xy parse ./file                     Print cell, field, and cut bounds as XY
+                                        topology data without key lookup.
+
+    xy format ./file                    Snap gutters and wrap prose while
+                                        preserving exact cut-space invariance.
+
+    xy node ./file:path                 Print the matched subtree with its lead
+                                        key or header row intact at (0, 0).
+
+    xy get ./file:path                  Unwrap and print only the body or value
+                                        at :path flush at (0, 0).
+
+    xy keys ./file:path                 List first-column keys or table column
+                                        names at :path.
+
+    xy at ./file line:col               Print the canonical ./file:path at a
+                                        1-based line or line:col cursor.
+
+    xy splice ./file                    Mount standalone ./ and : paths one
+                                        level deep and print the document.
+
+    xy expand ./file                    Mount standalone ./ and : paths
+                                        recursively to leaf text.
+
+namespace
+
+    name                                XY
+    identifier                          xy
+    extension                           *.xy
+    config                              .xy
+    cli                                 xy
+    media type                          text/xy
+
+    github                              https://github.com/dot-xy
+    repo                                https://github.com/dot-xy/xy
+
+    www                                 https://dotxy.org
+    npm                                 https://www.npmjs.com/org/dotxy
+    jsr                                 https://jsr.io/@dotxy
+    homebrew                            (tbd)
+    openvsx                             (tbd)
+
+api
+
+    The XY package api mirrors the cli 1:1 across domains so the web playground,
+    language server, and host programs share one non-overloaded interface.
+
+    cut                                 Return the slice at integer cuts.
+    parse                               Return cell, field, and cut bounds.
+    format                              Return snapped text preserving cuts.
+    node                                Return the intact subtree at :path.
+    get                                 Return the unwrapped value at :path.
+    keys                                Return keys or column names at :path.
+    at                                  Return the canonical :path at cursor.
+    splice                              Return text mounted one level deep.
+    expand                              Return text mounted to closure.
+
+files
+
+    Use XY files for structured documents, specifications, and configurations
+    so editors and formatters recognize the grid layout.
+
+    .xy                                 Recommended extension enabling editor
+                                        overlays, snapping, and formatting.
+
+    .txt, stdin                         Accepted directly by the cli whenever a
+                                        host or pipeline expects plaintext.
+
+·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·  ·
+space
+
+    The space domain reconstructs visual 2D layout from a linear byte stream
+    without reading keys, links, or disk files. Every document projects cleanly
+    across three geometric coordinate spaces: character cells (x, y), disjoint
+    lexer fields (x, y, w, h), and nested integer cuts.
+
+    normalize                           :normalize
+    lex                                 :lex
+    topology                            :topology
+    cut                                 :cut
+    parse                               :parse
+    format                              :format
+
+normalize
+
+    Normalize a linear byte stream into a single continuous 2D character grid
+    using the Unicode Standard before lexing or cutting.
+
+    bytes                               Read the byte stream as valid text and
+                                        ignore hidden markers so the document
+                                        begins at the first visible character.
+
+    text                                Only allow visible characters, single-
+                                        width spaces, and line breaks, rejecting
+                                        tabs or control characters that warp
+                                        perceived column alignment.
+
+    lines                               Standardize all line endings, split the
+                                        text into lines, and trim invisible
+                                        spaces from the right edge.
+
+    cells                               Map each line's visible characters to
+                                        (x, y) cells left to right from (0, 0)
+                                        using their monospaced column width.
+
+lex
+
+    People separate ideas on a page with empty space rather than markup. The
+    lexer recursively slices the cell grid by empty gaps and margin shifts into
+    disjoint (x, y, w, h) text fields.
+
+    bands                               One or more completely empty lines, or a
+                                        full-width line of repeated divider
+                                        characters, slice a region horizontally
+                                        into separate bands.
+
+    gutters                             A gap of at least two empty cells from
+                                        top to bottom of a band splits it into
+                                        side-by-side columns if any line has
+                                        text on both sides.
+
+    indents                             Within a single-column band, any line
+                                        whose left edge shifts by at least two
+                                        cells starts a new field without needing
+                                        a blank line.
+
+    rails                               Within a multi-column band, every line
+                                        occupying the first column starts a new
+                                        row of fields, while lines blank there
+                                        wrap into the fields directly above.
+
+topology
+
+    Relative indentation and shared column alignment project flat lexer fields
+    into a nested integer tree of rows, bodies, and tables without requiring
+    headers, borders, or punctuation.
+
+    rows                                Horizontally aligned fields in a band
+                                        form an ordered row of columns with an
+                                        optional nested body beneath.
+
+    nesting                             Any row indented at least two cells from
+                                        a preceding row becomes its child while
+                                        consecutive rows keep that indent.
+
+    tables                              Consecutive rows with three or more
+                                        aligned columns form a table group
+                                        sharing fixed column stops.
+
+cut
+
+    Address pure spatial geometry by integer coordinates without string
+    matching so unlabeled grids, tables, and prose slice deterministically.
+
+    steps                               Walk / steps as 1-based band, row, or
+                                        column integers, with negative integers
+                                        counting from the end.
+
+    lead                                Step 0 selects a parent row's own lead
+                                        columns detached from its nested body.
+
+    rulers                              Proportional fractions such as 1/2 or
+                                        1/3 and explicit cell stops slice wide
+                                        regions along vertical column boundaries
+                                        without splitting fields.
+
+parse
+
+    Emit the complete spatial structure of a target as valid XY data so
+    programs can inspect layout geometry without custom parsers.
+
+    bounds                              Report 0-based (x, y, w, h) cell boxes
+                                        and 1-based line spans for every band,
+                                        row, field, and table group.
+
+    roles                               Label each structural cut as document,
+                                        row, body, or table strictly from
+                                        geometry.
+
+format
+
+    Snap hand-edited spacing onto clean layout stops as a pure stdin-to-stdout
+    function while guaranteeing topological invariance.
+
+    invariance                          Reflowing text must produce the exact
+                                        same parsed cut tree before and after
+                                        formatting.
+
+    snapping                            Columns align to inferred even stops,
+                                        absorbing single-cell drift, wrapping
+                                        overflowing lines single-spaced, and
+                                        leaving shorter ragged breaks intact.
+
+    overflow                            An unbreakable word wider than its
+                                        column shifts subsequent columns right
+                                        to preserve at least a two-cell gutter.
+
+·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·  ·
+hypertext
+
+    The hypertext domain projects human-readable ./file:path coordinates onto
+    cut space without conflating string keys, integer indices, or value
+    unwrapping.
+
+    paths                               :paths
+    node                                :node
+    get                                 :get
+    keys                                :keys
+    at                                  :at
+    edit                                :edit
+
+paths
+
+    Resolve named keys and explicit ordinal positions cleanly across documents
+    and files without escape characters.
+
+    target                              Split the file path from :path after any
+                                        drive prefix, defaulting to the full
+                                        document when :path is omitted.
+
+    keys                                Walk /key steps by longest exact or
+                                        hyphen-slugged match against first-
+                                        column keys or single-line first-row
+                                        table headers, traversing two-column
+                                        index trees when matched.
+
+    ordinals                            Walk #n steps by 1-based or negative
+                                        integer position so numeric key names
+                                        never collide with spatial cuts.
+
+    prose                               Paths written inside a running sentence
+                                        remain plain readable text rather than
+                                        mounting inline.
+
+node
+
+    Select an addressed subtree while keeping its structural frame intact for
+    inspection, splicing, or refactoring.
+
+    subtree                             Return the matched row together with its
+                                        lead key, aligned columns, and nested
+                                        body shifted flush to (0, 0).
+
+get
+
+    Unwrap an addressed target to return only its payload flush at (0, 0).
+
+    values                              Return the nested body of a parent row,
+                                        the second column of a two-column leaf
+                                        row, the cell of a table match, or a
+                                        single-column leaf itself.
+
+keys
+
+    Inspect available named steps at any point in a document hierarchy.
+
+    listing                             Return first-column keys of a document
+                                        or nested body, or single-line header
+                                        names of a table group, one per line.
+
+at
+
+    Bridge 2D editor cursor coordinates back to canonical hypertext paths.
+
+    cursor                              Map a 1-based line or line:col cell
+                                        position to the deepest enclosing
+                                        ./file:path, falling back to #n steps
+                                        where rows have no keys.
+
+edit
+
+    Turn plain text files and inline ./ or : references into live hypertext
+    inside any monospaced editor.
+
+    completion                          Typing ./ or ../ suggests matching
+                                        files, while typing : or / suggests
+                                        valid keys and headers at that step.
+
+    preview                             Hovering over any ./ or : path resolves
+                                        its target via get and displays its
+                                        unwrapped value inline.
+
+    navigation                          Following a ./ or : path jumps the
+                                        cursor directly to the target field's
+                                        (x, y) cell coordinates.
+
+    reflow                              Wrapping a region on demand runs format
+                                        on the target subtree while preserving
+                                        surrounding gutters.
+
+·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·  ·
+expand
+
+    The expand domain assembles small static files into composite documents
+    only when explicitly piped, keeping base queries local, fast, and
+    side-effect free.
+
+    mounts                              :mounts
+    splice                              :splice
+    expand                              :closure
+
+mounts
+
+    Identify declarative transclusion points without disturbing inline prose
+    links or literal code examples.
+
+    standalone                          Only a standalone leaf field starting
+                                        with :, ./, or ../ qualifies as a mount
+                                        resolved relative to its source file.
+
+    frames                              A nested body of standalone ./ or :
+                                        mounts acts as an includes block,
+                                        splicing targets top to bottom.
+
+    trees                               Two-column rows pairing stable names
+                                        with ./ or : paths form an addressable
+                                        index that queries traverse across
+                                        documents and relocated files.
+
+splice
+
+    Perform deterministic single-hop mounting so pipelines control exact
+    expansion depth by chaining standard streams.
+
+    shallow                             Replace standalone mounts in the input
+                                        document one level deep, shifting
+                                        mounted blocks to the mount field's
+                                        (x, y) indent and preserving gutters.
+
+closure
+
+    Compute the full transitive closure of a composite document for expand.
+
+    recursion                           Recursively apply splice until no
+                                        standalone mounts remain in the output.
+
+    cycles                              Track active ancestor targets along each
+                                        branch and reject any reference cycle
+                                        with an explicit path trace.
+
+·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·  ·
+canon
+
+    Read-only cybernetic control plane governing the XY repository. Coding
+    agents operate within scoped runtime directories while ./xy.xy remains
+    immutable except through explicit ratification.
+
+    phenotypes                          :phenotypes
+    laws                                :laws
+    ts                                  :ts
+
+phenotypes
+
+    runtime         manifest                            stage
+    ts              ./ts/package.json                   reference
+
+laws
+
+    flow                                Specifications flow strictly downward
+                                        from ./xy.xy into runtime directories;
+                                        implementation edits never mutate .xy
+                                        files in the same task.
+
+    parity                              Every coordinate under :canon/ts must
+                                        export a single pure entry matching its
+                                        corresponding ./xy.xy:<domain>/<unit>
+                                        specification.
+
+    quine                               Formatting ./xy.xy through :space/format
+                                        must return ./xy.xy byte for byte.
+
+ts
+
+    Each row binds a live specification path in this file 1:1 to its isolated
+    TypeScript module.
+
+    :space/normalize                    ./ts/space/normalize.ts
+    :space/lex                          ./ts/space/lex.ts
+    :space/topology                     ./ts/space/topology.ts
+    :space/cut                          ./ts/space/cut.ts
+    :space/parse                        ./ts/space/parse.ts
+    :space/format                       ./ts/space/format.ts
+    :hypertext/paths                    ./ts/hypertext/paths.ts
+    :hypertext/node                     ./ts/hypertext/node.ts
+    :hypertext/get                      ./ts/hypertext/get.ts
+    :hypertext/keys                     ./ts/hypertext/keys.ts
+    :hypertext/at                       ./ts/hypertext/at.ts
+    :hypertext/edit                     ./ts/hypertext/edit.ts
+    :expand/mounts                      ./ts/expand/mounts.ts
+    :expand/splice                      ./ts/expand/splice.ts
+    :expand/expand                      ./ts/expand/expand.ts
+
+·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·  ·
+license
+
+    MIT License                         (c) 2026 Matt Rabaut
+
+|   |   .   .   .   .   .   .   .   .   |   .   .   .   .   .   .   .   .   .  |
+0   4                                   40                                    80
