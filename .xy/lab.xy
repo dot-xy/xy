@@ -1,0 +1,102 @@
+0   4                                   40                                    80
+|   |   '   '   '   '   '   '   '   '   |   '   '   '   '   '   '   '   '   '  |
+lab                                                             research-preview
+
+    Open questions, optical bench probes, and ratified design rationale.
+
+index
+
+    ./lab.xy                            Active research questions and decisions.
+    ./lab.xy:contracts                  Isomorphic data shapes and file reader.
+    ./lab.xy:error-geometry             Spatial failure output and overlays.
+    ./lab.xy:cell-width-unicode         Monospace column width and graphemes.
+    ./lab.xy:gutter-ties                Accidental gaps and wide token overflow.
+    ./lab.xy:headless-tables            Row keys vs header names in 3+ columns.
+
+·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·  ·
+contracts
+
+    state                               open
+    target                              ../xy.xy:api
+    specimen                            ../xy.xy:canon/xy
+
+    question                            What minimal shared TypeScript types
+                                        (Box, Span, Cut, Failure) and virtual
+                                        reader signature keep ../xy zero-I/O
+                                        across both CLI disk and browser memory?
+
+    probe                               Draft ../xy/types.ts prior to normalize
+                                        and verify identical call signatures in
+                                        both ../xy and ../www.
+
+    rationale                           pending
+
+error-geometry
+
+    state                               open
+    target                              ../xy.xy:space/normalize
+    specimen                            ../../strands
+
+    question                            How do rejected tabs, control bytes,
+                                        unresolved :paths, and mount cycles
+                                        emit deterministic XY data on stderr
+                                        and highlight cells in the inspector?
+
+    probe                               Test malformed tab inputs and cyclic
+                                        mounts across CLI exit codes and editor
+                                        overlay coordinates.
+
+    rationale                           pending
+
+cell-width-unicode
+
+    state                               open
+    target                              ../xy.xy:space/normalize/cells
+    specimen                            ../../strands
+
+    question                            How does (x, y) cell mapping measure
+                                        grapheme clusters, East Asian wide
+                                        glyphs, and divider characters without
+                                        external dependencies?
+
+    probe                               Compare normalize cell indices against
+                                        1ch browser grid alignment on mixed
+                                        ASCII, dividers, and wide Unicode.
+
+    rationale                           pending
+
+gutter-ties
+
+    state                               open
+    target                              ../xy.xy:space/lex/gutters
+    specimen                            ../../strands
+
+    question                            When prose has two-space gaps or long
+                                        unbreakable URLs crowding column stops,
+                                        what exact rule prevents false column
+                                        splits or collapsed gutters?
+
+    probe                               Inspect ../xy.xy, RFC ASCII tables, and
+                                        CLI outputs inside the playground field
+                                        inspector.
+
+    rationale                           pending
+
+headless-tables
+
+    state                               open
+    target                              ../xy.xy:hypertext/paths/keys
+    specimen                            ./plan.xy
+
+    question                            How do :keys, :node, and :get tell a
+                                        headerless 3-column table keyed by
+                                        column 1 apart from a table whose first
+                                        row names its columns?
+
+    probe                               Compare ./plan.xy stage bands against
+                                        headed tables in :hypertext queries.
+
+    rationale                           pending
+
+|   |   .   .   .   .   .   .   .   .   |   .   .   .   .   .   .   .   .   .  |
+0   4                                   40                                    80

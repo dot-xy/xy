@@ -1,0 +1,91 @@
+0   4                                   40                                    80
+|   |   '   '   '   '   '   '   '   '   |   '   '   '   '   '   '   '   '   '  |
+loop                                                            research-preview
+
+    Closed-loop human and agent workflow governing XY specification, optical
+    bench verification, and runtime implementation.
+
+index
+
+    ./loop.xy                           Closed-loop development protocol.
+    ./loop.xy:artifacts                 Repository documents and roles.
+    ./loop.xy:gears                     Downward build and upward ratification.
+    ./loop.xy:cycle                     Five-step execution loop.
+    ./loop.xy:invariants                Structural laws across every task.
+
+artifacts
+
+    ../xy.xy                            Language, API, and CLI specification.
+    ../www.xy                           Web surface and playground spec.
+    ./plan.xy                           Ordered stage sequence and ledger.
+    ./lab.xy                            Open questions, probes, and rationale.
+    ./loop.xy                           Human and agent workflow protocol.
+    ../../strands/*                     Single-directory idioms, RFCs, and
+                                        gnarly real-world text specimens.
+    ../xy/*                             Core TypeScript engine and CLI runtime.
+    ../www/*                            Vanilla browser playground runtime.
+
+·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·  ·
+gears
+
+    Work operates in one explicit gear at a time so implementation never
+    silently drifts or mutates canonical specifications.
+
+    downward                            Build gear. Reads the next open unit in
+                                        ./plan.xy and writes runtime code only
+                                        inside ../xy or ../www while all .xy
+                                        specifications remain read-only.
+
+    bench                               Inspection gear. Loads canonical .xy
+                                        files and ../../strands specimens into
+                                        the visual playground inspector to test
+                                        if parsed geometry matches the eye.
+
+    upward                              Ratification gear. Logs edge cases in
+                                        ./lab.xy, aligns on design rationale
+                                        with the human author, ratifies edits
+                                        into ../xy.xy or ../www.xy, and marks
+                                        completed units done in ./plan.xy.
+
+·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·  ·
+cycle
+
+    next                                Scan ./plan.xy top to bottom; the first
+                                        open row is the active unit of work.
+
+    build                               Implement the isolated runtime module
+                                        strictly against current .xy specs.
+
+    bench                               Verify cuts, bounds, and formatting in
+                                        the playground against ../../strands.
+
+    log                                 Record any mismatch between perception
+                                        and parser as an open entry in ./lab.xy
+                                        with a minimal specimen.
+
+    ratify                              Write agreed rationale into ./lab.xy,
+                                        update .xy specifications if warranted,
+                                        and mark the ./plan.xy row done.
+
+·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·  ·
+invariants
+
+    flow                                Specifications flow downward into code;
+                                        never mutate specs and runtime modules
+                                        in the same unratified step.
+
+    perception                          Human visual grouping on real-world
+                                        text in ../../strands is ground truth
+                                        for :space rules.
+
+    algebra                             Formatting preserves topological cuts
+                                        cuts(f(x)) = cuts(x) and idempotence
+                                        f(f(x)) = f(x).
+
+    shelf                               Keep the repository root strictly .xy
+                                        specifications and system directories,
+                                        with toolchains isolated inside ../xy
+                                        and ../www.
+
+|   |   .   .   .   .   .   .   .   .   |   .   .   .   .   .   .   .   .   .  |
+0   4                                   40                                    80

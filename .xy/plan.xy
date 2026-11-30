@@ -1,0 +1,80 @@
+0   4               20                  40                                    80
+|   |   '   '   '   |   '   '   '   '   |   '   '   '   '   '   '   '   '   '  |
+plan                                                            research-preview
+
+    Chronological build sequence across ../xy.xy, ../www.xy, and ../../strands.
+
+index
+
+    ./plan.xy                           Ordered execution sequence and ledger.
+    ./plan.xy:contracts                 Core types, failure geometry, packages.
+    ./plan.xy:bench                     Spatial parser and visual optical bench.
+    ./plan.xy:shaping                   Integer cuts and topological formatting.
+    ./plan.xy:hypertext                 Path queries, editing, and CLI terminal.
+    ./plan.xy:expand                    Mounts, splicing, CLI binary, and init.
+    ./plan.xy:views                     Workspace, routes, and home sheet.
+    ./plan.xy:release                   Strands, registries, site, and Linguist.
+
+·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·  ·
+contracts
+
+    types           open                ./lab.xy:contracts
+    errors          open                ./lab.xy:error-geometry
+    packages        open                ./loop.xy:invariants/shelf
+
+bench
+
+    normalize       open                ../xy.xy:space/normalize
+    lex             open                ../xy.xy:space/lex
+    topology        open                ../xy.xy:space/topology
+    parse           open                ../xy.xy:space/parse
+    surface         open                ../www.xy:surface
+    editor          open                ../www.xy:components/editor
+    inspector       open                ../www.xy:components/inspector
+    tree            open                ../www.xy:components/tree
+    specimens       open                ../../strands/readme.xy
+
+shaping
+
+    cut             open                ../xy.xy:space/cut
+    format          open                ../xy.xy:space/format
+
+·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·  ·
+hypertext
+
+    paths           open                ../xy.xy:hypertext/paths
+    node            open                ../xy.xy:hypertext/node
+    get             open                ../xy.xy:hypertext/get
+    keys            open                ../xy.xy:hypertext/keys
+    at              open                ../xy.xy:hypertext/at
+    edit            open                ../xy.xy:hypertext/edit
+    terminal        open                ../www.xy:components/terminal
+
+expand
+
+    mounts          open                ../xy.xy:expand/mounts
+    splice          open                ../xy.xy:expand/splice
+    expand          open                ../xy.xy:expand/expand
+    api             open                ../xy.xy:api
+    bin             open                ../xy.xy:cli
+    init            open                ../www.xy:views/home
+
+·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·  ·
+views
+
+    workspace       open                ../www.xy:components/workspace
+    routes          open                ../www.xy:routes
+    playground      open                ../www.xy:views/playground
+    home            open                ../www.xy:views/home
+
+release
+
+    strands         open                ../../strands/readme.xy
+    npm             open                ../xy.xy:namespace/npm
+    jsr             open                ../xy.xy:namespace/jsr
+    dotxy.org       open                ../xy.xy:namespace/www
+    grammar         open                TextMate and Tree-sitter syntax repo.
+    linguist        open                200+ public .xy repos and Linguist PR.
+
+|   |   .   .   .   .   .   .   .   .   |   .   .   .   .   .   .   .   .   .  |
+0   4               20                  40                                    80
