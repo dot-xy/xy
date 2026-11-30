@@ -1,63 +1,109 @@
+0   4                                   40                                    80
 |   |   '   '   '   '   '   '   '   '   |   '   '   '   '   '   '   '   '   '  |
 www                                                             research-preview
 
-    .xy on the world wide web.
+    XY on the world wide web. A self-referential hypertext environment where
+    every page is a live 80-column spatial document.
+
+index
+
+    ./www.xy                            Web specification and control map.
+    ./www.xy:surface                    Native grid, typography, and color.
+    ./www.xy:components                 Editor, inspector, tree, and terminal.
+    ./www.xy:routes                     URL path projection and state encoding.
+    ./www.xy:views                      Home document and playground workspace.
+    ./www.xy:canon                      1:1 runtime module bindings.
 
 stack
 
     language                            TypeScript
     flavor                              Vanilla
     bundler                             Bun
-    dependencies                        None
+    dependencies                        None (imports ./xy only)
 
-sitemap
+routes
 
-    /                                   :home
-    /playground                         :playground
+    Browser URLs project directly onto mounted .xy documents, :paths, and
+    encoded buffer edits.
 
-global
+    /                                   :views/home
+    /playground                         :views/playground
+    /:file                              Open mounted file in workspace.
+    /:file:path                         Focus target subtree at (x, y).
+    #state                              Encode buffer edits directly in the URL.
 
-    The interface is purely native UI using all system colors and cross-platform
-    features when available to safely use such as dark mode, typography,
-    and contrast settings.
+·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·  ·
+surface
 
-    The style of the interface should favor less is more, progressive
-    disclosure, with minimally needed components displayed and no high density
-    information output.
+    Pure native platform UI built from monospaced character cells and system
+    color tokens with zero ornamental chrome or third-party styles.
 
-    All features should be self-contained and purpose built to the spec. No
-    other feature bloat should be added to the interface unless stated.
+    palette                             System Canvas, CanvasText, GrayText,
+                                        and AccentColor respecting OS light,
+                                        dark, and high-contrast modes.
 
-    TextEditor
+    geometry                            All layout aligns to integer multiples
+                                        of the monospace cell (1ch, 1lh) with
+                                        an 80-cell canonical document measure.
 
-    The site is designed as a self-referential, canonical .xy document inside
-    a richer interface. Each page is displayed as a 82w multi-line text
-    editor that renders the .xy contents of the page.
+    disclosure                          Display only minimally needed components
+                                        by default and reveal workspace panes
+                                        and overlays progressively.
 
-    Workspace
+·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·  ·
+components
 
-    The text editor must be developed as a component that can accept any file.
-    It should be usable inside of a workspace that displays the virtual file
-    system directory on the left and a simulated terminal command on the right.
+    Self-contained vanilla primitives composed strictly from ./xy.xy:api.
 
-home
+    editor                              Editable 80-column monospaced buffer
+                                        supporting :hypertext/edit navigation,
+                                        inline :get hover previews, live :at
+                                        cursor coordinates, and :format snap.
 
-    The homepage displays a simple welcome page that introduces the format
-    to new users and includes a link to the playground. When a user clicks
-    the link to the playground it navigates them to xy editor.
+    inspector                           Geometric overlay rendering :space/parse
+                                        bounds—bands, gutters, indents, rails,
+                                        and tables—atop the active editor grid.
 
-playground
+    tree                                Virtual filesystem directory on the left
+                                        mounting ./home.xy, ./www.xy, ./xy.xy,
+                                        and ../strands/* as navigable paths.
 
-    .xy is researched and developed using a web playground editor. All features
-    are tested using a live field inspector and formatter together.
+    terminal                            Minimalist CLI prompt on the right with
+                                        an autocomplete menu for the nine xy
+                                        verbs, live :keys and cut targets, pipe
+                                        chaining, and stdout at (0, 0).
 
-    XYEditor
+    workspace                           Three-column spatial frame composing
+                                        tree, editor with inspector, and
+                                        terminal.
 
-    The xy editor is a data implementation of the Workspace and contains the
-    xy and strands file repositories so that users can open all the xy files
-    there and inspect them.
+·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·  ·
+views
+
+    home                                Concise 50-line ./home.xy welcome sheet
+                                        mounted at / introducing XY, linking to
+                                        /playground, and featuring a primary CTA
+                                        to initialize or clone .xy into public
+                                        repositories toward GitHub Linguist.
+
+    playground                          Full workspace preloaded with ./xy.xy,
+                                        ./www.xy, ./home.xy, and ../strands for
+                                        testing spatial cuts, live formatting,
+                                        and hypertext queries in real time.
+
+·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·  ·
+canon
+
+    Read-only control map binding ./www.xy specifications 1:1 to ./www modules.
+
+    :views/home                         ./home.xy
+    :surface                            ./www/surface.css
+    :routes                             ./www/routes.ts
+    :components/editor                  ./www/editor.ts
+    :components/inspector               ./www/inspector.ts
+    :components/tree                    ./www/tree.ts
+    :components/terminal                ./www/terminal.ts
+    :components/workspace               ./www/workspace.ts
 
 |   |   .   .   .   .   .   .   .   .   |   .   .   .   .   .   .   .   .   .  |
-instructions
-
-    See ./xy.xy and recommend ways to improve the www.xy specification.
+0   4                                   40                                    80
