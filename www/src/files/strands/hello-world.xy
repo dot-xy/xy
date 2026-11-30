@@ -1,0 +1,6 @@
+# strands/hello-world.xy
+
+hello, world.
+
+this strand lives at /strands/hello-world/
+and runs inside the same virtual file machine.
