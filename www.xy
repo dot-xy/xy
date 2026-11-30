@@ -1,0 +1,63 @@
+|   |   '   '   '   '   '   '   '   '   |   '   '   '   '   '   '   '   '   '  |
+www                                                             research-preview
+
+    .xy on the world wide web.
+
+stack
+
+    language                            TypeScript
+    flavor                              Vanilla
+    bundler                             Bun
+    dependencies                        None
+
+sitemap
+
+    /                                   :home
+    /playground                         :playground
+
+global
+
+    The interface is purely native UI using all system colors and cross-platform
+    features when available to safely use such as dark mode, typography,
+    and contrast settings.
+
+    The style of the interface should favor less is more, progressive
+    disclosure, with minimally needed components displayed and no high density
+    information output.
+
+    All features should be self-contained and purpose built to the spec. No
+    other feature bloat should be added to the interface unless stated.
+
+    TextEditor
+
+    The site is designed as a self-referential, canonical .xy document inside
+    a richer interface. Each page is displayed as a 82w multi-line text
+    editor that renders the .xy contents of the page.
+
+    Workspace
+
+    The text editor must be developed as a component that can accept any file.
+    It should be usable inside of a workspace that displays the virtual file
+    system directory on the left and a simulated terminal command on the right.
+
+home
+
+    The homepage displays a simple welcome page that introduces the format
+    to new users and includes a link to the playground. When a user clicks
+    the link to the playground it navigates them to xy editor.
+
+playground
+
+    .xy is researched and developed using a web playground editor. All features
+    are tested using a live field inspector and formatter together.
+
+    XYEditor
+
+    The xy editor is a data implementation of the Workspace and contains the
+    xy and strands file repositories so that users can open all the xy files
+    there and inspect them.
+
+|   |   .   .   .   .   .   .   .   .   |   .   .   .   .   .   .   .   .   .  |
+instructions
+
+    See ./xy.xy and recommend ways to improve the www.xy specification.

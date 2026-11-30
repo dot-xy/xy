@@ -364,53 +364,42 @@ closure
 canon
 
     Read-only cybernetic control plane governing the XY repository. Coding
-    agents operate within scoped runtime directories while ./xy.xy remains
-    immutable except through explicit ratification.
+    models operate within scoped runtime directories while ./xy.xy remains
+    immutable except through explicit ratification by human edits.
 
-    phenotypes                          :phenotypes
-    laws                                :laws
-    ts                                  :ts
-
-phenotypes
-
-    runtime         manifest                            stage
-    ts              ./ts/package.json                   reference
-
-laws
+rule
 
     flow                                Specifications flow strictly downward
-                                        from ./xy.xy into runtime directories;
-                                        implementation edits never mutate .xy
-                                        files in the same task.
+                                        from ./xy.xy into runtime directories,
+                                        implementation edits must never mutate
+                                        .xy files in the same task.
 
-    parity                              Every coordinate under :canon/ts must
+    parity                              Every coordinate under :canon/xy must
                                         export a single pure entry matching its
                                         corresponding ./xy.xy:<domain>/<unit>
                                         specification.
 
-    quine                               Formatting ./xy.xy through :space/format
-                                        must return ./xy.xy byte for byte.
-
-ts
+xy
 
     Each row binds a live specification path in this file 1:1 to its isolated
-    TypeScript module.
+    TypeScript module. The xy parser is currently written in TypesScript to
+    allow easy browser, cli, and tooling usage.
 
-    :space/normalize                    ./ts/space/normalize.ts
-    :space/lex                          ./ts/space/lex.ts
-    :space/topology                     ./ts/space/topology.ts
-    :space/cut                          ./ts/space/cut.ts
-    :space/parse                        ./ts/space/parse.ts
-    :space/format                       ./ts/space/format.ts
-    :hypertext/paths                    ./ts/hypertext/paths.ts
-    :hypertext/node                     ./ts/hypertext/node.ts
-    :hypertext/get                      ./ts/hypertext/get.ts
-    :hypertext/keys                     ./ts/hypertext/keys.ts
-    :hypertext/at                       ./ts/hypertext/at.ts
-    :hypertext/edit                     ./ts/hypertext/edit.ts
-    :expand/mounts                      ./ts/expand/mounts.ts
-    :expand/splice                      ./ts/expand/splice.ts
-    :expand/expand                      ./ts/expand/expand.ts
+    :space/normalize                    ./xy/space/normalize.ts
+    :space/lex                          ./xy/space/lex.ts
+    :space/topology                     ./xy/space/topology.ts
+    :space/cut                          ./xy/space/cut.ts
+    :space/parse                        ./xy/space/parse.ts
+    :space/format                       ./xy/space/format.ts
+    :hypertext/paths                    ./xy/hypertext/paths.ts
+    :hypertext/node                     ./xy/hypertext/node.ts
+    :hypertext/get                      ./xy/hypertext/get.ts
+    :hypertext/keys                     ./xy/hypertext/keys.ts
+    :hypertext/at                       ./xy/hypertext/at.ts
+    :hypertext/edit                     ./xy/hypertext/edit.ts
+    :expand/mounts                      ./xy/expand/mounts.ts
+    :expand/splice                      ./xy/expand/splice.ts
+    :expand/expand                      ./xy/expand/expand.ts
 
 ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·  ·
 license
