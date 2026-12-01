@@ -9,7 +9,11 @@
     "noEmit": true,
     "skipLibCheck": true,
     "isolatedModules": true,
-    "types": ["vite/client"]
+    "types": ["vite/client"],
+    "paths": {
+      "@dotxy/xy": ["../xy/index.ts"],
+      "@dotxy/xy/*": ["../xy/*"]
+    }
   },
   "include": ["src"]
 }

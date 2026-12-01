@@ -1,7 +1,0 @@
-# xy.xy
-
-xy is an interactive language environment built on minimal primitives:
-plaintext .xy buffers aligned to a strict character cell grid.
-
-80ch editor column.
-persistent directory, buffers, and terminal panes.

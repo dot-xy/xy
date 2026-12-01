@@ -6,7 +6,6 @@
       "name": "www2",
       "dependencies": {
         "preact": "^10.25.0",
-        "preact-render-to-string": "^6.8.3",
       },
       "devDependencies": {
         "@preact/preset-vite": "^2.9.0",

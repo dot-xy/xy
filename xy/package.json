@@ -1,0 +1,16 @@
+{
+  "name": "@dotxy/xy",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./index.ts",
+    "./types": "./types.ts",
+    "./space/*": "./space/*.ts",
+    "./hypertext/*": "./hypertext/*.ts"
+  },
+  "scripts": {
+    "typecheck": "../www/node_modules/.bin/tsc --noEmit",
+    "test": "bun test"
+  }
+}

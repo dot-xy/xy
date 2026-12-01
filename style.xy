@@ -1,0 +1,85 @@
+style                                                           research-preview
+
+    The xy.xy prose and TypeScript style guide.
+
+index
+
+    ./style.xy                          Prose and TypeScript conventions.
+    ./style.xy:prose                    Specification voice, axioms, and terms.
+    ./style.xy:typescript               Functional pipes, naming, and testing.
+
+prose
+
+    Speak plainly and keep every sentence inside .xy's own world. The document
+    states human-readable axioms and why they exist, while the implementation
+    and test suite carry the mechanical edge cases.
+
+    voice                               Write in direct, everyday sentences
+                                        with no hype, jargon, or punctuation
+                                        clutter so the spec reads like a clean
+                                        monospaced page.
+
+    why                                 Open each section with the physical
+                                        reason its rules exist before listing
+                                        how they work.
+
+    axioms                              State what must hold true visually in
+                                        .xy rather than citing external specs,
+                                        hex codes, or encoding tables.
+
+    keys                                Map every key in a section 1:1 to a
+                                        concrete step in the parser and a
+                                        matching group in the test suite.
+
+    bounds                              Let the test suite enumerate the exact
+                                        universe of valid and invalid inputs
+                                        that enforce each axiom.
+
+    vocabulary                          The formal vocabulary used at the top of
+                                        the file should compound naturally into
+                                        the natural language below it.
+
+                                        This means 'cells' or 'characters' need
+                                        to be disambiguated just the same as
+                                        'lines', 'gutters', 'fields', and so on.
+
+typescript
+
+    Runtime modules mirror xy.xy axioms through small, pure functions composed
+    into linear pipelines with zero hidden state.
+
+    style                               Only use arrow functions. Avoid fancy
+                                        JavaScript syntax unless needed. Compose
+                                        functions into linear pipes. Include a
+                                        JSDoc comment on every function written
+                                        for human readers from the exact xy.xy
+                                        spec, and comment inside functions when
+                                        behavior is non-obvious. Use performant
+                                        primitive walk functions when walking,
+                                        and never deeply nest or let a function
+                                        grow into a large implementation.
+
+    naming                              Always name a function after a rule key
+                                        in the xy.xy spec. Prefer terse Unix
+                                        verb and object names over long 'create'
+                                        prefixes.
+
+    composition                         Start with basic axioms, test cases, and
+                                        simple functions, then compose them into
+                                        higher-order behavior. Prefer functional
+                                        composition over object-oriented classes
+                                        (or wrap stateful objects behind factory
+                                        functions) and prefer indirect, flat
+                                        memory access over heavy allocation.
+
+    details                             When an implementation detail arises,
+                                        always comment its behavior and section
+                                        out 'off spec' details clearly for human
+                                        readers.
+
+    testing                             Use test-driven development workflows
+                                        mapping tests directly to xy.xy rules.
+
+    development                         Use Bun for testing, TypeScript, hot
+                                        reloading, and build scripts, avoiding
+                                        configuration files unless mandatory.

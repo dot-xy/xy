@@ -1,14 +1,22 @@
-import { dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
 import preact from '@preact/preset-vite';
-import { xyPrerender } from './build/xyPrerender';
 
-const projectRoot = dirname(fileURLToPath(import.meta.url));
+const xyRoot = resolve(import.meta.dirname, '..');
 
 export default defineConfig({
   root: 'src',
-  plugins: [preact(), xyPrerender(projectRoot)],
+  plugins: [preact()],
+  resolve: {
+    alias: {
+      '@dotxy/xy': resolve(xyRoot, 'xy'),
+    },
+  },
+  server: {
+    fs: {
+      allow: [xyRoot],
+    },
+  },
   build: {
     outDir: '../dist',
     emptyOutDir: true,
